@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Smiles Dental Care | Dr. Vinod Yadav</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        primary: '#0ea5e9',
+                        secondary: '#0284c7',
+                        accent: '#f0f9ff',
+                        dark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #0369a1 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.15);
+        }
+        .review-card {
+            transition: all 0.3s ease;
+        }
+        .review-card:hover {
+            transform: scale(1.02);
+        }
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        .tooth-icon {
+            animation: gentle-bob 3s ease-in-out infinite;
+        }
+        @keyframes gentle-bob {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 antialiased bg-gray-50">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="relative">
+                        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white text-xl">
+                            <i class="fas fa-tooth tooth-icon"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-white"></div>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 leading-tight">Bright Smiles</h1>
+                        <p class="text-xs text-primary font-medium tracking-wider">DENTAL CARE</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-primary font-medium transition-colors">Home</a>
+                    <a href="#services" class="text-gray-700 hover:text-primary font-medium transition-colors">Services</a>
+                    <a href="#about" class="text-gray-700 hover:text-primary font-medium transition-colors">About</a>
+                    <a href="#reviews" class="text-gray-700 hover:text-primary font-medium transition-colors">Reviews</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary font-medium transition-colors">Contact</a>
+                    <button onclick="scrollToBooking()" class="bg-primary hover:bg-secondary text-white px-6 py-2.5 rounded-full font-semibold transition-all transform hover:scale-105 shadow-lg shadow-primary/30">
+                        Book Appointment
+                    </button>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block py-2 text-gray-700 font-medium">Home</a>
+                <a href="#services" class="block py-2 text-gray-700 font-medium">Services</a>
+                <a href="#about" class="block py-2 text-gray-700 font-medium">About</a>
+                <a href="#reviews" class="block py-2 text-gray-700 font-medium">Reviews</a>
+                <a href="#contact" class="block py-2 text-gray-700 font-medium">Contact</a>
+                <button onclick="scrollToBooking()" class="w-full bg-primary text-white py-3 rounded-xl font-semibold mt-2">Book Appointment</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 hero-gradient opacity-10"></div>
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/5 to-transparent"></div>
+        
+        <!-- Floating decorative elements -->
+        <div class="absolute top-32 left-10 w-20 h-20 bg-primary/10 rounded-full float-animation" style="animation-delay: 0s;"></div>
+        <div class="absolute bottom-32 right-20 w-32 h-32 bg-secondary/10 rounded-full float-animation" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/4 w-16 h-16 bg-accent rounded-full float-animation" style="animation-delay: 4s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in-up">
+                    <div class="inline-flex items-center space-x-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                        </span>
+                        <span>Open Now · Closes 8:30 PM</span>
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-7xl font-serif font-bold text-gray-900 leading-tight mb-6">
+                        Your Smile <br>
+                        <span class="text-primary">Deserves the</span><br>
+                        Best Care
+                    </h1>
+                    
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed max-w-lg">
+                        Experience world-class dental treatment with <strong>Dr. Vinod Yadav</strong> at Bright Smiles Dental Care. Over 10 years of expertise in creating beautiful, healthy smiles.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                        <button onclick="scrollToBooking()" class="bg-primary hover:bg-secondary text-white px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 shadow-xl shadow-primary/30 flex items-center justify-center space-x-2">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Book Appointment</span>
+                        </button>
+                        <a href="tel:09945932793" class="bg-white hover:bg-gray-50 text-gray-800 border-2 border-gray-200 px-8 py-4 rounded-full font-bold text-lg transition-all flex items-center justify-center space-x-2">
+                            <i class="fas fa-phone-alt text-primary"></i>
+                            <span>Call Now</span>
+                        </a>
+                    </div>
+
+                    <div class="flex items-center space-x-6">
+                        <div class="flex items-center space-x-2">
+                            <div class="flex text-yellow-400 text-lg">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="font-bold text-gray-900">5.0</span>
+                            <span class="text-gray-500">(19 Reviews)</span>
+                        </div>
+                        <div class="h-8 w-px bg-gray-300"></div>
+                        <div class="flex items-center space-x-2 text-green-600 font-semibold">
+                            <i class="fas fa-check-circle"></i>
+                            <span>ISO Certified</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/6376d3e6820437ba43e0466b2787278cdffe33f4.jpg" alt="Modern Dental Clinic Interior" class="w-full h-[600px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                        
+                        <!-- Floating info card -->
+                        <div class="absolute bottom-6 left-6 right-6 glass-card rounded-2xl p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-500 font-medium">Location</p>
+                                    <p class="text-gray-900 font-semibold">Mylanahalli, Hunachur, Karnataka</p>
+                                </div>
+                                <button onclick="openMap()" class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-secondary transition-colors">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative badge -->
+                    <div class="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-4 flex items-center space-x-3 animate-bounce" style="animation-duration: 3s;">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                            <i class="fas fa-award text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">Experience</p>
+                            <p class="font-bold text-gray-900">10+ Years</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Info Bar -->
+    <section class="bg-white py-8 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="flex items-center space-x-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors cursor-pointer" onclick="openMap()">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Address</p>
+                        <p class="font-semibold text-gray-900 text-sm">20, Mylanahalli, Hunachur, Karnataka 562149</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors cursor-pointer" onclick="window.location.href='tel:09945932793'">
+                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600 text-xl">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Phone</p>
+                        <p class="font-semibold text-gray-900">099459 32793</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 text-xl">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Hours</p>
+                        <p class="font-semibold text-gray-900">Mon-Sat 9AM-8PM</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                    <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600 text-xl">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Rating</p>
+                        <p class="font-semibold text-gray-900">5.0 (19 Reviews)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="text-primary font-semibold tracking-wider uppercase text-sm">What We Offer</span>
+                <h2 class="text-4xl lg:text-5xl font-serif font-bold text-gray-900 mt-3 mb-4">Comprehensive Dental Care</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">We offer a wide range of dental services to meet all your oral health needs, from routine checkups to advanced procedures.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service Cards -->
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group">
+                    <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                        <i class="fas fa-teeth"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Teeth Whitening</h3>
+                    <p class="text-gray-600">Professional whitening treatments for a brighter, more confident smile.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 text-2xl mb-6 group-hover:bg-green-600 group-hover:text-white transition-all">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Check-ups</h3>
+                    <p class="text-gray-600">Regular dental examinations to maintain optimal oral health.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-pink-100 rounded-2xl flex items-center justify-center text-pink-600 text-2xl mb-6 group-hover:bg-pink-600 group-hover:text-white transition-all">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Cosmetic Procedures</h3>
+                    <p class="text-gray-600">Transform your smile with our advanced cosmetic dentistry solutions.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group">
+                    <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-600 text-2xl mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Dental Implants</h3>
+                    <p class="text-gray-600">Permanent tooth replacement solutions that look and feel natural.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center text-yellow-600 text-2xl mb-6 group-hover:bg-yellow-600 group-hover:text-white transition-all">
+                        <i class="fas fa-teeth-open"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Dentures & Bridges</h3>
+                    <p class="text-gray-600">Custom-fitted restorative solutions for missing teeth.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center text-red-600 text-2xl mb-6 group-hover:bg-red-600 group-hover:text-white transition-all">
+                        <i class="fas fa-first-aid"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Emergency Care</h3>
+                    <p class="text-gray-600">Immediate attention for dental emergencies and urgent pain relief.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group">
+                    <div class="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center text-orange-600 text-2xl mb-6 group-hover:bg-orange-600 group-hover:text-white transition-all">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Extractions</h3>
+                    <p class="text-gray-600">Safe and comfortable tooth removal procedures when necessary.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center text-teal-600 text-2xl mb-6 group-hover:bg-teal-600 group-hover:text-white transition-all">
+                        <i class="fas fa-fill-drip"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Fillings & Sealants</h3>
+                    <p class="text-gray-600">Cavity treatment and preventive care for lasting dental health.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600 text-2xl mb-6 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Laser Dentistry</h3>
+                    <p class="text-gray-600">Advanced laser treatments for precise, painless procedures.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group">
+                    <div class="w-14 h-14 bg-cyan-100 rounded-2xl flex items-center justify-center text-cyan-600 text-2xl mb-6 group-hover:bg-cyan-600 group-hover:text-white transition-all">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Mouth Guards</h3>
+                    <p class="text-gray-600">Custom protective gear for sports and teeth grinding prevention.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-rose-100 rounded-2xl flex items-center justify-center text-rose-600 text-2xl mb-6 group-hover:bg-rose-600 group-hover:text-white transition-all">
+                        <i class="fas fa-procedures"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Oral Surgery</h3>
+                    <p class="text-gray-600">Expert surgical procedures including wisdom tooth removal.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600 text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Root Canals</h3>
+                    <p class="text-gray-600">Pain-free root canal therapy to save damaged teeth.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group">
+                    <div class="w-14 h-14 bg-sky-100 rounded-2xl flex items-center justify-center text-sky-600 text-2xl mb-6 group-hover:bg-sky-600 group-hover:text-white transition-all">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Teeth Cleaning</h3>
+                    <p class="text-gray-600">Professional cleaning for plaque removal and gum health.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-violet-100 rounded-2xl flex items-center justify-center text-violet-600 text-2xl mb-6 group-hover:bg-violet-600 group-hover:text-white transition-all">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Teeth Reshaping</h3>
+                    <p class="text-gray-600">Cosmetic contouring for a more balanced, attractive smile.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center text-amber-600 text-2xl mb-6 group-hover:bg-amber-600 group-hover:text-white transition-all">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Veneers & Crowns</h3>
+                    <p class="text-gray-600">Custom porcelain restorations for perfect smile aesthetics.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group">
+                    <div class="w-14 h-14 bg-gray-100 rounded-2xl flex items-center justify-center text-gray-600 text-2xl mb-6 group-hover:bg-gray-600 group-hover:text-white transition-all">
+                        <i class="fas fa-x-ray"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">X-Ray Services</h3>
+                    <p class="text-gray-600">Advanced digital imaging for accurate diagnosis and treatment planning.</p>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up cursor-pointer group" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-lime-100 rounded-2xl flex items-center justify-center text-lime-600 text-2xl mb-6 group-hover:bg-lime-600 group-hover:text-white transition-all">
+                        <i class="fas fa-align-center"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Orthodontic Treatment</h3>
+                    <p class="text-gray-600">Teeth alignment solutions including braces and clear aligners.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Why Choose Us -->
+    <section id="about" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-gray-50 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in-up">
+                    <span class="text-primary font-semibold tracking-wider uppercase text-sm">Why Choose Us</span>
+                    <h2 class="text-4xl lg:text-5xl font-serif font-bold text-gray-900 mt-3 mb-6">Experience the Difference</h2>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        At Bright Smiles Dental Care, we combine expertise with compassion to deliver exceptional dental experiences. Our commitment to your comfort and health sets us apart.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl flex-shrink-0 mt-1">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Experienced Team</h4>
+                                <p class="text-gray-600">10+ years of dental excellence with specialized training</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl flex-shrink-0 mt-1">
+                                <i class="fas fa-microscope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Modern Technology</h4>
+                                <p class="text-gray-600">State-of-the-art equipment and digital dentistry solutions</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl flex-shrink-0 mt-1">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Patient Comfort</h4>
+                                <p class="text-gray-600">Relaxing, pain-free experience with gentle care approach</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl flex-shrink-0 mt-1">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Personalized Care</h4>
+                                <p class="text-gray-600">Tailored treatment plans for every unique smile</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl flex-shrink-0 mt-1">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Flexible Hours</h4>
+                                <p class="text-gray-600">Appointments that fit your busy schedule</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xl flex-shrink-0 mt-1">
+                                <i class="fas fa-ambulance"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">24/7 Support</h4>
+                                <p class="text-gray-600">Emergency services available when you need us most</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4 mt-8">
+                            <div class="rounded-2xl overflow-hidden shadow-lg">
+                                <img src="https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/c10531feed818de19ae54c86c2bb076500be2630.jpg" alt="Dental Clinic" class="w-full h-48 object-cover hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <div class="rounded-2xl overflow-hidden shadow-lg">
+                                <img src="https://kimi-web-img.moonshot.cn/img/puresmileshanghai.com/021236c59bfa224d406bdb2a9b44c7b1c732826e.jpg" alt="Teeth Whitening" class="w-full h-64 object-cover hover:scale-110 transition-transform duration-500">
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="rounded-2xl overflow-hidden shadow-lg">
+                                <img src="https://kimi-web-img.moonshot.cn/img/www.artesiadentist.com/26a4f338176d3e96f23109439d9799777dd90929.jpg" alt="Dental Care" class="w-full h-64 object-cover hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <div class="rounded-2xl overflow-hidden shadow-lg">
+                                <img src="https://kimi-web-img.moonshot.cn/img/prescottvalleyfamilydentistry.com/0650266dc549e0e1e9f08fcd329c5ad65e5465b6.jpg" alt="Dental Treatment" class="w-full h-48 object-cover hover:scale-110 transition-transform duration-500">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-primary text-white rounded-2xl p-6 shadow-xl">
+                        <p class="text-4xl font-bold">10+</p>
+                        <p class="text-sm opacity-90">Years of Excellence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="text-primary font-semibold tracking-wider uppercase text-sm">Testimonials</span>
+                <h2 class="text-4xl lg:text-5xl font-serif font-bold text-gray-900 mt-3 mb-4">What Our Patients Say</h2>
+                <p class="text-gray-600 text-lg">Real stories from real patients who have transformed their smiles with us.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="review-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up">
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic leading-relaxed">"Got treatment for teeth alignment, orthodontic without tooth extraction. Better and accurate treatment. Highly recommend Dr. Vinod Yadav!"</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold">A</div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Anonymous Patient</p>
+                            <p class="text-sm text-gray-500">Orthodontic Treatment</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up" style="transition-delay: 0.1s;">
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic leading-relaxed">"Thank you for making my dental experience as painless as possible. You are the best dentist. The cost of the overall treatment is less compared to other clinics, I highly recommend!"</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">S</div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Satisfied Patient</p>
+                            <p class="text-sm text-gray-500">General Treatment</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic leading-relaxed">"I have never seen a dentist being so calm and down to earth. Got my wisdom tooth removed which relieved my pain and swelling thanks to Dr. Vinod and follow up after treatment."</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold">H</div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Happy Patient</p>
+                            <p class="text-sm text-gray-500">Wisdom Tooth Extraction</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <div class="inline-flex items-center space-x-2 bg-white px-6 py-3 rounded-full shadow-sm border border-gray-200">
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="font-bold text-gray-900">5.0</span>
+                    <span class="text-gray-500">out of 5</span>
+                    <span class="text-gray-300">|</span>
+                    <span class="text-gray-600">19 Google Reviews</span>
+                    <a href="#" class="text-primary font-semibold hover:underline ml-2">View all</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-24 bg-white relative">
+        <div class="absolute inset-0 hero-gradient opacity-5"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="fade-in-up">
+                    <span class="text-primary font-semibold tracking-wider uppercase text-sm">Book Now</span>
+                    <h2 class="text-4xl lg:text-5xl font-serif font-bold text-gray-900 mt-3 mb-6">Schedule Your Visit</h2>
+                    <p class="text-gray-600 text-lg mb-8">Take the first step towards a healthier smile. Fill out the form and we'll get back to you shortly.</p>
+
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                                <i class="fas fa-calendar-check text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-900">Easy Scheduling</p>
+                                <p class="text-gray-600 text-sm">Pick your preferred date and time</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600">
+                                <i class="fas fa-check-circle text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-900">Instant Confirmation</p>
+                                <p class="text-gray-600 text-sm">Receive confirmation within minutes</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600">
+                                <i class="fas fa-bell text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-900">Reminders</p>
+                                <p class="text-gray-600 text-sm">SMS and email reminders before visit</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+                        <h4 class="font-bold text-gray-900 mb-4">Opening Hours</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Monday - Saturday</span>
+                                <span class="font-semibold text-gray-900">9:00 AM - 8:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Sunday</span>
+                                <span class="font-semibold text-red-500">Closed</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <div class="flex items-center space-x-2 text-green-600">
+                                <div class="relative flex h-3 w-3">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                                </div>
+                                <span class="font-semibold text-sm">Currently Open · Closes 8:30 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in-up" style="transition-delay: 0.2s;">
+                    <form id="bookingForm" class="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 lg:p-10">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Book an Appointment</h3>
+                        
+                        <div class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Enter your name">
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                                    <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Phone number">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                    <input type="email" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Email address">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                                    <input type="date" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Time</label>
+                                    <select required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+                                        <option value="">Select time</option>
+                                        <option>9:00 AM</option>
+                                        <option>10:00 AM</option>
+                                        <option>11:00 AM</option>
+                                        <option>12:00 PM</option>
+                                        <option>2:00 PM</option>
+                                        <option>3:00 PM</option>
+                                        <option>4:00 PM</option>
+                                        <option>5:00 PM</option>
+                                        <option>6:00 PM</option>
+                                        <option>7:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Service Needed</label>
+                                <select required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+                                    <option value="">Select a service</option>
+                                    <option>Teeth Whitening</option>
+                                    <option>Check-up</option>
+                                    <option>Cosmetic Procedure</option>
+                                    <option>Dental Implants</option>
+                                    <option>Dentures & Bridges</option>
+                                    <option>Emergency Care</option>
+                                    <option>Extraction</option>
+                                    <option>Fillings & Sealants</option>
+                                    <option>Laser Dentistry</option>
+                                    <option>Mouth Guard</option>
+                                    <option>Oral Surgery</option>
+                                    <option>Root Canal</option>
+                                    <option>Teeth Cleaning</option>
+                                    <option>Teeth Reshaping</option>
+                                    <option>Veneers & Crowns</option>
+                                    <option>X-Ray</option>
+                                    <option>Orthodontic Treatment</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Message (Optional)</label>
+                                <textarea rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none" placeholder="Tell us about your concern..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-primary hover:bg-secondary text-white py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-[1.02] shadow-lg shadow-primary/30 flex items-center justify-center space-x-2">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Confirm Booking</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Map Section -->
+    <section id="contact" class="py-24 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-primary rounded-full filter blur-3xl transform -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-secondary rounded-full filter blur-3xl transform translate-x-1/2 translate-y-1/2"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-1 fade-in-up">
+                    <div class="flex items-center space-x-3 mb-8">
+                        <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-white text-2xl">
+                            <i class="fas fa-tooth"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">Bright Smiles</h3>
+                            <p class="text-primary font-medium">DENTAL CARE</p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-400 mb-8 leading-relaxed">Your trusted partner for comprehensive dental care in Karnataka. Creating beautiful smiles with advanced technology and compassionate care.</p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-primary">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <span class="text-gray-300">20, Mylanahalli, Hunachur, Karnataka 562149</span>
+                        </div>
+                        <div class="flex items-center space-x-4 cursor-pointer hover:text-primary transition-colors" onclick="window.location.href='tel:09945932793'">
+                            <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-primary">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <span class="text-gray-300">099459 32793</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-primary">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <span class="text-gray-300">Mon-Sat: 9AM - 8PM</span>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 bg-white/10 hover:bg-primary rounded-xl flex items-center justify-center text-white transition-all">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-white/10 hover:bg-primary rounded-xl flex items-center justify-center text-white transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-white/10 hover:bg-primary rounded-xl flex items-center justify-center text-white transition-all">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-white/10 hover:bg-primary rounded-xl flex items-center justify-center text-white transition-all">
+                            <i class="fab fa-google"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="bg-gray-800 rounded-3xl p-2 h-full min-h-[400px] relative overflow-hidden">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.1!2d77.5!3d13.1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDA2JzAwLjAiTiA3N8KwMzAnMDAuMCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; border-radius: 24px; min-height: 400px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        
+                        <div class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md rounded-2xl p-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-900 font-bold">Bright Smiles Dental Care</p>
+                                <p class="text-gray-600 text-sm">20, Mylanahalli, Hunachur, Karnataka</p>
+                            </div>
+                            <button onclick="openMap()" class="bg-primary text-white px-4 py-2 rounded-xl font-semibold hover:bg-secondary transition-colors">
+                                Get Directions
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-sm"> 2024 Bright Smiles Dental Care. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white transition-colors text-sm">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors text-sm">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-8 max-w-md mx-4 text-center transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-4xl mx-auto mb-6">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-3">Booking Confirmed!</h3>
+            <p class="text-gray-600 mb-6">Thank you for choosing Bright Smiles Dental Care. We will contact you shortly to confirm your appointment.</p>
+            <button onclick="closeModal()" class="bg-primary text-white px-8 py-3 rounded-xl font-semibold hover:bg-secondary transition-colors w-full">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col space-y-3">
+        <a href="tel:09945932793" class="w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg flex items-center justify-center text-xl transition-all transform hover:scale-110" title="Call Now">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+        <button onclick="scrollToBooking()" class="w-14 h-14 bg-primary hover:bg-secondary text-white rounded-full shadow-lg flex items-center justify-center text-xl transition-all transform hover:scale-110" title="Book Appointment">
+            <i class="fas fa-calendar-plus"></i>
+        </button>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Scroll to booking
+        function scrollToBooking() {
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Open map
+        function openMap() {
+            window.open('https://www.google.com/maps/search/?api=1&query=20+Mylanahalli+Hunachur+Karnataka+562149', '_blank');
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission
+        const bookingForm = document.getElementById('bookingForm');
+        const successModal = document.getElementById('successModal');
+        const modalContent = document.getElementById('modalContent');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show modal
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+            
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            
+            // Reset form
+            bookingForm.reset();
+        });
+
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                successModal.classList.add('hidden');
+                successModal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Close modal on backdrop click
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                closeModal();
+            }
+        });
+
+        // Set minimum date to today
+        const dateInput = document.querySelector('input[type="date"]');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        }
+
+        // Active nav link highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-primary');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
